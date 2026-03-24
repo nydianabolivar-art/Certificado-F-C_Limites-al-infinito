@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Límites en Finanzas y Comercio — Clase Interactiva</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #ffffff; /* Fondo blanco solicitado */
+    --bg2: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --accent: #0f172a; /* Azul marino financiero */
+    --accent2: #16a34a; /* Verde éxito/dinero */
+    --text: #1e293b;
+    --text2: #475569;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --r: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .hero {
+    background: white;
+    border-bottom: 2px solid var(--accent2);
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.5rem; color: var(--accent); margin-bottom: 10px; }
+  .hero p { color: var(--text2); max-width: 700px; margin: 0 auto; font-weight: 500; }
+
+  /* NAV TABS */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center;
+  }
+  .tab-btn {
+    padding: 15px 25px;
+    border: none; background: none;
+    cursor: pointer; font-weight: 600; color: var(--text2);
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+  }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* CONTENT */
+  .content { max-width: 850px; margin: 0 auto; padding: 40px 20px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 25px; margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  }
+
+  .math-block {
+    background: #f1f5f9;
+    padding: 18px; border-radius: 8px;
+    font-family: var(--mono); text-align: center;
+    color: #1e40af; margin: 15px 0;
+    font-size: 1.1rem;
+  }
+
+  /* QUIZ */
+  .quiz-card { margin-bottom: 25px; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: #fafafa; }
+  .quiz-opt {
+    display: block; width: 100%; padding: 14px; margin: 8px 0;
+    text-align: left; border: 1px solid var(--border);
+    border-radius: 6px; cursor: pointer; background: #fff;
+    transition: 0.2s; font-size: 0.95rem;
+  }
+  .quiz-opt:hover { background: #f1f5f9; border-color: var(--accent2); }
+  .quiz-opt.active { background: #e2e8f0; border-color: var(--accent); }
+  .disabled { pointer-events: none; opacity: 0.8; }
+
+  .btn-submit {
+    background: var(--accent2); color: white;
+    padding: 15px 30px; border: none; border-radius: 8px;
+    cursor: pointer; font-weight: 700; width: 100%; margin-top: 20px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* CERTIFICADO */
+  #certificate {
+    display: none;
+    text-align: center; border: 15px double #16a34a;
+    padding: 50px; margin-top: 40px; border-radius: 10px;
+    background: #fff; position: relative;
+  }
+  #certificate h1 { font-family: serif; color: #065f46; font-size: 3rem; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Límites en <em>Finanzas y Comercio</em></h1>
+  <p>Análisis de Tendencias de Mercado, Interés Compuesto y Modelos de Equilibrio</p>
+</div>
+
+<div class="nav-wrap">
+  <button class="tab-btn active" onclick="showTab(0)">1. Conceptos</button>
+  <button class="tab-btn" onclick="showTab(1)">2. Aplicaciones Reales</button>
+  <button class="tab-btn" onclick="showTab(2)">3. Certificación</button>
+</div>
+
+<div class="content">
+  <section class="section active" id="sec0">
+    <div class="card">
+      <h3>📈 El Límite como Proyección de Mercado</h3>
+      <p>En finanzas, un límite nos ayuda a entender qué sucede con una variable económica (como el precio o la utilidad) cuando otra variable (como el volumen de ventas o el tiempo) se acerca a un punto crítico o tiende al infinito.</p>
+      <div class="math-block">lim<sub>t → ∞</sub> P(t) = L</div>
+      <p>Esto se utiliza para calcular el **Valor Perpetuo** de una inversión o el comportamiento asintótico de una tasa de cambio en el comercio exterior.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sec1">
+    <div class="card" style="border-left: 5px solid var(--accent2);">
+      <h3>🏦 El Número 'e' y el Interés Compuesto</h3>
+      <p>La base de las finanzas modernas es el límite del interés compuesto cuando los periodos de capitalización tienden a infinito (capitalización continua):</p>
+      <div class="math-block">lim<sub>n → ∞</sub> (1 + r/n)ⁿ = eʳ</div>
+      <p>Sin este concepto de límites, no existirían los modelos de valoración de opciones de Black-Scholes usados en Wall Street.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 Comercio Internacional</h3>
+      <p>Se usa para modelar el equilibrio de precios en tratados de libre comercio cuando los aranceles tienden a cero (<span style="font-family:var(--mono)">lim x → 0</span>).</p>
+    </div>
+  </section>
+
+  <section class="section" id="sec2">
+    <div class="card">
+      <h3>🏆 Examen de Certificación Financiera</h3>
+      <p>Resuelve las 10 aplicaciones prácticas. Debes obtener al menos 8/10 para certificarte.</p>
+      <hr style="margin:20px 0; border:0; border-top:1px solid #eee;">
+      
+      <div id="quiz-container">
+        </div>
+      
+      <button class="btn-submit" id="btn-finalizar" onclick="checkExam()">Validar Resultados</button>
+    </div>
+
+    <div id="result-area" style="display:none; text-align:center; padding:30px;">
+      <h2 id="score-text" style="font-size:2rem;"></h2>
+      <p id="score-msg" style="margin-bottom:20px;"></p>
+      
+      <div id="certificate">
+        <p style="text-transform: uppercase; color: #666;">Certificado de Competencia Financiera</p>
+        <h1>EXCELENCIA</h1>
+        <p>Se certifica que el estudiante ha demostrado dominio en</p>
+        <h3>LÍMITES APLICADOS A FINANZAS Y COMERCIO INTERNACIONAL</h3>
+        <p style="margin-top:30px; font-weight:bold;">Otorgado por: Sistema de Inteligencia Matemática</p>
+        <div style="margin-top:20px; font-size:0.8rem; color:#999;">ID: FIN-LIM-2024-X</div>
+      </div>
+      
+      <button id="retry-btn" style="display:none;" class="btn-submit" onclick="location.reload()">Reintentar Prueba</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Banco de preguntas enfocadas en Finanzas y Comercio
+  const questionsBank = [
+    { q: "¿Qué valor alcanza el monto final si aplicamos capitalización continua lim n→∞ (1+1/n)ⁿ?", a: ["e", "1", "Infinito", "0"], c: 0 },
+    { q: "Si la utilidad de una exportadora es U(x) = (20x + 500) / x, ¿cuál es la utilidad límite por unidad cuando el volumen x crece al infinito?", a: ["20", "500", "0", "Indeterminado"], c: 0 },
+    { q: "En un modelo de aranceles f(t) = 1/t, ¿qué sucede con el costo adicional cuando el tiempo de apertura comercial t tiende a infinito?", a: ["Tiende a 0", "Tiende a 1", "Se duplica", "Permanece igual"], c: 0 },
+    { q: "El valor presente de un bono perpetuo se calcula con un límite al infinito. Si V(t) = 100/r, y la tasa r es constante, ¿el límite depende del tiempo?", a: ["No, es constante", "Sí, aumenta siempre", "Tiende a cero", "Desaparece"], c: 0 },
+    { q: "Si el precio de una acción sigue la función P(t) = (t² - 1)/(t - 1), ¿cuál es el precio teórico cuando t se acerca a 1 (punto de quiebre)?", a: ["2", "1", "0", "No existe"], c: 0 },
+    { q: "Un mercado está en saturación cuando el límite de ventas lim t→∞ S(t) = K. ¿Qué representa K?", a: ["Capacidad máxima del mercado", "Costo marginal", "Tasa de interés", "Punto de equilibrio"], c: 0 },
+    { q: "Si la inflación tiende a lim x→0 (sen x / x), ¿cuál es el porcentaje de estabilidad?", a: ["1%", "0%", "10%", "No se puede calcular"], c: 0 },
+    { q: "Calcula el límite de riesgo R(x) = (x² - 9)/(x - 3) cuando el factor de exposición x tiende a 3.", a: ["6", "3", "9", "0"], c: 0 },
+    { q: "En comercio exterior, si la oferta es O(p) = p y la demanda D(p) = 4/p, ¿qué pasa con la demanda si el precio p tiende a infinito?", a: ["Cae a 0", "Sube a infinito", "Es 4", "Es 1"], c: 0 },
+    { q: "Si el costo total es CT = 5x + 100, el costo promedio es (5x+100)/x. ¿Cuál es el límite del costo promedio cuando x es muy grande?", a: ["5", "100", "105", "0"], c: 0 }
+  ];
+
+  let selectedAnswers = {};
+
+  function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+  }
+
+  function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    
+    // Barajar preguntas
+    const shuffledQuestions = shuffle([...questionsBank]);
+    
+    shuffledQuestions.forEach((item, idx) => {
+      const qBox = document.createElement('div');
+      qBox.className = 'quiz-card';
+      
+      // Barajar opciones y rastrear la correcta
+      let options = item.a.map((text, i) => ({ text, isCorrect: i === item.c }));
+      options = shuffle(options);
+
+      let optionsHtml = options.map(opt => `
+        <button class="quiz-opt" onclick="select(this, ${idx}, ${opt.isCorrect})">
+          ${opt.text}
+        </button>
+      `).join('');
+
+      qBox.innerHTML = `<p><strong>${idx + 1}.</strong> ${item.q}</p><div class="quiz-options">${optionsHtml}</div>`;
+      container.appendChild(qBox);
+    });
+  }
+
+  function select(btn, qIdx, isCorrect) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedAnswers[qIdx] = isCorrect;
+  }
+
+  function checkExam() {
+    const total = questionsBank.length;
+    const answered = Object.keys(selectedAnswers).length;
+
+    if (answered < total) {
+      alert("Debes responder todas las aplicaciones para procesar la certificación.");
+      return;
+    }
+
+    let score = 0;
+    Object.values(selectedAnswers).forEach(val => { if(val) score++; });
+
+    document.getElementById('quiz-container').classList.add('disabled');
+    document.getElementById('btn-finalizar').style.display = 'none';
+    
+    const resultArea = document.getElementById('result-area');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    const cert = document.getElementById('certificate');
+    const retryBtn = document.getElementById('retry-btn');
+
+    resultArea.style.display = 'block';
+    scoreText.innerHTML = `Resultado: ${score} / ${total}`;
+
+    if (score >= 8) {
+      scoreMsg.innerHTML = "¡Felicidades! Has aprobado con estándares internacionales.";
+      scoreMsg.style.color = "var(--accent2)";
+      cert.style.display = 'block';
+    } else {
+      scoreMsg.innerHTML = "No has alcanzado el mínimo (8/10) para la certificación comercial.";
+      scoreMsg.style.color = "#dc2626";
+      retryBtn.style.display = 'inline-block';
+    }
+  }
+
+  function showTab(n) {
+    document.querySelectorAll('.section').forEach((s, i) => s.classList.toggle('active', i === n));
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === n));
+    if(n === 2) renderQuiz();
+  }
+</script>
+
+</body>
+</html>
